@@ -1,0 +1,72 @@
+// src/components/ChatInput.module.scss
+@import '../../styles/variables';
+
+.chatInputContainer {
+    width: 100%;
+    max-width: 800px;
+    padding: 0 1rem;
+    margin-bottom: 1rem;
+}
+
+.inputWrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: $input-bg-color;
+    border: 1px solid $input-border-color;
+    border-radius: 16px;
+    padding: 0.5rem;
+    width: 100%;
+
+    textarea {
+        flex-grow: 1;
+        background: transparent;
+        border: none;
+        outline: none;
+        resize: none;
+        color: $text-color;
+        font-family: $primary-font;
+        font-size: 1rem;
+        max-height: 200px;
+        line-height: 1.5;
+        padding: 0.5rem;
+
+        &::placeholder {
+            color: $text-color-light;
+        }
+    }
+
+    .iconButton,
+    .sendButton {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: $button-bg-color;
+        border: none;
+        border-radius: 8px;
+        color: $text-color;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        flex-shrink: 0;
+
+        &:hover {
+            background-color: $button-hover-bg-color;
+        }
+    }
+
+    .iconButton {
+        width: 36px;
+        height: 36px;
+    }
+
+    .sendButton {
+        width: 36px;
+        height: 36px;
+
+        &:disabled {
+            background-color: lighten($button-bg-color, 5%);
+            color: $text-color-light;
+            cursor: not-allowed;
+        }
+    }
+}
